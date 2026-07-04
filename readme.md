@@ -1,75 +1,69 @@
-# Chatbot Sederhana (OpenRouter API)
+# Simple Chatbot (OpenRouter API)
 
-Chatbot terminal sederhana berbasis Python yang terhubung ke [OpenRouter API](https://openrouter.ai/). Mendukung reasoning laten (proses berpikir model disembunyikan) sehingga output tetap singkat dan hemat token.
+A simple terminal-based chatbot in Python that connects to the [OpenRouter API](https://openrouter.ai/). Supports latent reasoning (the model's thinking process is hidden), keeping output short and token-efficient.
 
-## Fitur
+## Features
 
-- Percakapan interaktif langsung dari terminal.
-- Riwayat percakapan (context) dijaga otomatis selama sesi berjalan.
-- Konfigurasi (API key, model, endpoint) diambil dari file `.env`, terpisah dari kode.
-- Reasoning internal model diaktifkan (`enabled: True`) tapi disembunyikan dari output (`exclude: True`), dengan effort rendah agar hemat token dan waktu.
-- System prompt yang mengarahkan model menjawab langsung ke inti, tanpa basa-basi.
-- Penanganan error dasar jika request ke API gagal.
+- Interactive conversation directly from the terminal.
+- Conversation history (context) is kept automatically for the duration of the session.
+- Configuration (API key, model, endpoint) is loaded from a `.env` file, kept separate from the code.
+- The model's internal reasoning is enabled (`enabled: True`) but hidden from the output (`exclude: True`), with low effort to save tokens and time.
+- A system prompt that directs the model to answer straight to the point, with no filler.
+- Basic error handling if the API request fails.
 
-````
-
-## Persyaratan
+## Requirements
 
 - Python 3.8+
-- Library:
+- Libraries:
   - `requests`
   - `python-dotenv`
 
-Instal dengan:
+Install with:
 
 ```bash
 pip install requests python-dotenv
-````
+```
 
-## Konfigurasi
+## Configuration
 
-1. Salin `.env.example` menjadi `.env`:
+1. Create .env file
 
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Buka `.env` dan isi dengan API key OpenRouter Anda:
+2. Open `.env` and fill in your OpenRouter API key:
 
    ```env
-   OPENROUTER_API_KEY=api_key_openrouter_anda
+   OPENROUTER_API_KEY=your_openrouter_api_key
    MODEL=poolside/laguna-xs.2:free
    API_URL=https://openrouter.ai/api/v1/chat/completions
    ```
 
-   > Dapatkan API key di [openrouter.ai/keys](https://openrouter.ai/keys).
+   > Get an API key at [openrouter.ai/keys](https://openrouter.ai/keys).
 
-## Menjalankan Program
+## Running the Program
 
 ```bash
 python chatbot.py
 ```
 
-Contoh sesi:
+Example session:
 
 ```
 ==================================================
- Chatbot Sederhana (OpenRouter API)
- Ketik 'exit' atau 'quit' untuk keluar
+ Simple Chatbot (OpenRouter API)
+ Type 'exit' or 'quit' to leave
 ==================================================
 
-Anda: Ibu kota Jepang?
+You: What is the capital of Japan?
 Bot: Tokyo
 
-Anda: exit
-Sampai jumpa!
+You: exit
+Goodbye!
 ```
 
-Ketik `exit` atau `quit` untuk mengakhiri sesi.
+Type `exit` or `quit` to end the session.
 
-## Cara Kerja Reasoning Laten
+## How Latent Reasoning Works
 
-Program mengirim parameter berikut ke API pada setiap request:
+On every request, the program sends the following parameter to the API:
 
 ```json
 "reasoning": {
@@ -79,20 +73,20 @@ Program mengirim parameter berikut ke API pada setiap request:
 }
 ```
 
-- `enabled: true` — model tetap melakukan proses penalaran internal untuk meningkatkan akurasi jawaban.
-- `exclude: true` — hasil penalaran tersebut **tidak** dikembalikan oleh API, sehingga tidak memakan token output dan tidak ditampilkan ke pengguna.
-- `effort: "low"` — membatasi porsi reasoning yang digunakan model, agar lebih hemat token dan waktu respons lebih cepat.
+- `enabled: true` — the model still performs internal reasoning to improve answer accuracy.
+- `exclude: true` — that reasoning output is **not** returned by the API, so it doesn't consume output tokens and isn't shown to the user.
+- `effort: "low"` — limits how much reasoning budget the model uses, saving tokens and reducing response time.
 
-Kombinasi ini, ditambah system prompt yang melarang kalimat pembuka/penutup, membuat chatbot hanya menampilkan jawaban akhir yang singkat dan padat.
+Combined with a system prompt that forbids opening/closing filler phrases, this makes the chatbot display only a short, to-the-point final answer.
 
 ## Troubleshooting
 
-| Masalah                                            | Kemungkinan Penyebab                                       | Solusi                                                                                          |
-| -------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `PERINGATAN: OPENROUTER_API_KEY tidak ditemukan`   | File `.env` tidak ada / salah lokasi / variabel salah nama | Pastikan `.env` ada di folder yang sama dengan `chatbot.py` dan berisi `OPENROUTER_API_KEY=...` |
-| `[Error] Status code: 401`                         | API key salah atau tidak valid                             | Periksa kembali API key di [openrouter.ai/keys](https://openrouter.ai/keys)                     |
-| `[Error] Status code: 404` / model tidak ditemukan | Nama model di `.env` salah atau model sudah tidak tersedia | Cek daftar model yang tersedia di [openrouter.ai/models](https://openrouter.ai/models)          |
-| Respons kosong / `content: None`                   | Model tidak mendukung parameter `reasoning` tertentu       | Coba hapus atau sesuaikan bagian `reasoning` di `kirim_pesan()`                                 |
+| Issue                                        | Possible Cause                                                 | Solution                                                                                     |
+| -------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| API key not found warning                    | `.env` file missing / wrong location / wrong variable name     | Make sure `.env` is in the same folder as `chatbot.py` and contains `OPENROUTER_API_KEY=...` |
+| `[Error] Status code: 401`                   | Invalid or incorrect API key                                   | Double-check your API key at [openrouter.ai/keys](https://openrouter.ai/keys)                |
+| `[Error] Status code: 404` / model not found | Wrong model name in `.env` or the model is no longer available | Check the list of available models at [openrouter.ai/models](https://openrouter.ai/models)   |
+| Empty response / `content: None`             | The model doesn't support the `reasoning` parameter            | Try removing or adjusting the `reasoning` section in `kirim_pesan()`                         |
 
 ```
 .env
