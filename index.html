@@ -1,0 +1,758 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              tertiary: "#5f5e5a",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#181c1a",
+              "on-tertiary-fixed-variant": "#474743",
+              "surface-dim": "#d8dbd7",
+              "surface-variant": "#e0e3df",
+              "surface-container-highest": "#e0e3df",
+              primary: "#4a654f",
+              "on-secondary-fixed": "#221631",
+              error: "#ba1a1a",
+              "on-secondary-fixed-variant": "#4e415f",
+              "surface-container-high": "#e6e9e5",
+              "surface-tint": "#4a654f",
+              "on-secondary": "#ffffff",
+              "primary-container": "#8daa91",
+              "on-error-container": "#93000a",
+              "on-primary-fixed": "#062010",
+              outline: "#737972",
+              "inverse-surface": "#2d312f",
+              surface: "#f7faf6",
+              background: "#f7faf6",
+              "on-primary-fixed-variant": "#334d38",
+              "surface-bright": "#f7faf6",
+              "inverse-on-surface": "#eff2ed",
+              "primary-fixed": "#cceacf",
+              "tertiary-fixed": "#e5e2dc",
+              "primary-fixed-dim": "#b0ceb4",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#3a3935",
+              secondary: "#675878",
+              "on-primary-container": "#253f2b",
+              "on-background": "#181c1a",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f1f4f0",
+              "secondary-container": "#ebd8fe",
+              "tertiary-container": "#a5a39e",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#d1c0e4",
+              "surface-container": "#ecefea",
+              "on-surface-variant": "#424842",
+              "inverse-primary": "#b0ceb4",
+              "outline-variant": "#c2c8c0",
+              "secondary-fixed": "#eedcff",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#6b5d7c",
+              "tertiary-fixed-dim": "#c9c6c1",
+              "on-tertiary-fixed": "#1c1c18",
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+            spacing: {
+              "section-gap": "32px",
+              unit: "8px",
+              "container-padding-desktop": "40px",
+              gutter: "16px",
+              "container-padding-mobile": "20px",
+              "stack-gap": "12px",
+            },
+            fontFamily: {
+              "headline-lg": ["Lexend"],
+              "headline-lg-mobile": ["Lexend"],
+              "label-md": ["Quicksand"],
+              "body-md": ["Quicksand"],
+              "label-sm": ["Quicksand"],
+              "headline-md": ["Lexend"],
+              "body-lg": ["Quicksand"],
+            },
+            fontSize: {
+              "headline-lg": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "500" }],
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+              "headline-md": [
+                "20px",
+                { lineHeight: "28px", fontWeight: "500" },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "500" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        background-color: #f7faf6;
+        font-family: "Quicksand", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .soft-glow {
+        box-shadow: 0 0 20px rgba(74, 101, 79, 0.05);
+      }
+      .chat-container::-webkit-scrollbar {
+        width: 4px;
+      }
+      .chat-container::-webkit-scrollbar-thumb {
+        background: #d8dbd7;
+        border-radius: 10px;
+      }
+      .glass-nav {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .float-anim {
+        animation: float 4s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="text-on-surface">
+    <!-- Top Navigation Bar -->
+    <header
+      class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md fixed top-0 left-0 w-full z-50 glass-nav"
+    >
+      <div
+        class="flex justify-between items-center w-full px-container-mobile md:px-container-desktop max-w-[768px] mx-auto h-16"
+      >
+        <div class="flex items-center gap-2">
+          <img
+            alt="GotchuAI Logo"
+            class="w-8 h-8 rounded-full"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLvYz_M2Y2C5G04Q7xe0V4ohVeHQsWhMBWftfJWaPE6qjoKr10U39OgvIpFAxbI9JVbLcl9GkxCaPOBfoa15qGbFlfr3n-5uLFqn7mTh5hm1Hf0FtCyhnWNmN6JN26TVNL4zHszAnHsNM4DFizWD2in1Z5isRdqHEaSLCU0p1pYufunU40cKlzlvAjXSdSoA7POxBoDCJr_vaodbhEq76ZaG-QTPpROCRZQmQNMITppb8eFGqjEejvEXUd9a"
+          />
+          <span
+            class="font-headline-md text-headline-md font-semibold text-primary dark:text-primary-fixed tracking-tight"
+            >GotchuAI</span
+          >
+        </div>
+        <nav class="hidden md:flex gap-6 items-center">
+          <a
+            class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary font-label-md text-label-md"
+            href="#hero"
+            >Home</a
+          >
+          <a
+            class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md"
+            href="#resources"
+            >Resources</a
+          >
+          <a
+            class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md"
+            href="#chat"
+            >Start Chat</a
+          >
+        </nav>
+        <div class="flex items-center gap-2">
+          <button class="p-2 text-primary">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Section -->
+    <section
+      class="pt-32 pb-16 px-container-mobile md:px-container-desktop max-w-[768px] mx-auto text-center"
+      id="hero"
+    >
+      <div class="float-anim mb-8 inline-block">
+        <div
+          class="w-24 h-24 rounded-full bg-primary-fixed flex items-center justify-center soft-glow"
+        >
+          <span
+            class="material-symbols-outlined text-primary text-5xl"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >favorite</span
+          >
+        </div>
+      </div>
+      <h1
+        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6"
+      >
+        You are not alone. We are here to listen.
+      </h1>
+      <p
+        class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed"
+      >
+        Find comfort in a safe, judgment-free conversation, available for you
+        anytime.
+      </p>
+      <div class="flex flex-col items-center gap-4">
+        <a
+          class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md px-10 py-4 rounded-full transition-all duration-300 transform active:scale-95 soft-glow shadow-sm"
+          href="#chat"
+        >
+          Start Chatting
+        </a>
+        <span class="text-label-sm font-label-sm text-outline"
+          >Conversations are fully anonymous and secure.</span
+        >
+      </div>
+    </section>
+    <!-- Chat Interface Section -->
+    <section
+      class="py-section-gap px-container-mobile md:px-container-desktop max-w-[768px] mx-auto"
+      id="chat"
+    >
+      <div
+        class="bg-surface-container-lowest rounded-lg border border-surface-variant soft-glow flex flex-col h-[600px] overflow-hidden"
+      >
+        <!-- Chat Header -->
+        <div
+          class="p-4 border-b border-surface-variant flex items-center gap-3 bg-surface-container-low/50"
+        >
+          <div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+            <img
+              alt="GotchuAI Assistant Logo"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLvYz_M2Y2C5G04Q7xe0V4ohVeHQsWhMBWftfJWaPE6qjoKr10U39OgvIpFAxbI9JVbLcl9GkxCaPOBfoa15qGbFlfr3n-5uLFqn7mTh5hm1Hf0FtCyhnWNmN6JN26TVNL4zHszAnHsNM4DFizWD2in1Z5isRdqHEaSLCU0p1pYufunU40cKlzlvAjXSdSoA7POxBoDCJr_vaodbhEq76ZaG-QTPpROCRZQmQNMITppb8eFGqjEejvEXUd9a"
+            />
+          </div>
+          <div>
+            <h3 class="font-label-md text-label-md text-on-surface">
+              GotchuAI Assistant
+            </h3>
+            <div class="flex items-center gap-1.5">
+              <span
+                class="w-2 h-2 rounded-full bg-primary"
+                id="status-dot"
+              ></span>
+              <span
+                class="text-label-sm font-label-sm text-outline"
+                id="status-text"
+                >Always here</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Chat Area -->
+        <div
+          class="flex-1 overflow-y-auto p-6 flex flex-col gap-stack-gap chat-container"
+          id="chat-window"
+        >
+          <!-- AI Message (initial greeting) -->
+          <div class="flex flex-col items-start max-w-[85%]">
+            <div
+              class="bg-secondary-container text-on-secondary-container px-6 py-4 rounded-3xl rounded-tl-none font-body-md text-body-md"
+            >
+              Hi. I'm Gotchu. Whatever you're feeling today, I'm here to listen.
+              How are you feeling right now?
+            </div>
+            <span class="mt-1 ml-2 text-label-sm font-label-sm text-outline"
+              >Just now</span
+            >
+          </div>
+        </div>
+        <!-- Chat Input -->
+        <div
+          class="p-6 bg-surface-container-lowest border-t border-surface-variant"
+        >
+          <div
+            class="flex items-center gap-2 mb-4 overflow-x-auto pb-2 scrollbar-hide"
+          >
+            <button
+              class="quick-prompt whitespace-nowrap px-4 py-2 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm hover:bg-secondary-container transition-colors"
+            >
+              I need someone to talk to
+            </button>
+            <button
+              class="quick-prompt whitespace-nowrap px-4 py-2 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm hover:bg-secondary-container transition-colors"
+            >
+              Help me calm down
+            </button>
+            <button
+              class="quick-prompt whitespace-nowrap px-4 py-2 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm hover:bg-secondary-container transition-colors"
+            >
+              I want a short meditation
+            </button>
+          </div>
+          <div class="relative flex items-center">
+            <input
+              class="w-full pl-6 pr-14 py-4 rounded-full border border-surface-variant focus:ring-4 focus:ring-primary-fixed-dim focus:border-primary-container bg-surface-container-low font-body-md text-body-md transition-all outline-none"
+              id="chat-input"
+              placeholder="Tell me how you're feeling..."
+              type="text"
+            />
+            <button
+              class="absolute right-2 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-on-primary-fixed-variant transition-colors"
+              id="send-btn"
+            >
+              <span
+                class="material-symbols-outlined"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >send</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Help Resources Section -->
+    <section
+      class="py-section-gap px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto"
+      id="resources"
+    >
+      <div class="text-center mb-12">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-2">
+          Help Resources
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Sometimes we need a little extra help. Here are some resources that
+          can support you.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <!-- Card 1 -->
+        <div
+          class="bg-surface-container-low p-8 rounded-lg border border-surface-variant hover:border-primary-container transition-all hover:translate-y-[-4px] group"
+        >
+          <div
+            class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+          >
+            <span class="material-symbols-outlined text-primary"
+              >volunteer_activism</span
+            >
+          </div>
+          <h4 class="font-headline-md text-headline-md text-on-surface mb-3">
+            Counseling Services
+          </h4>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Reach professionals ready to listen 24/7 to support your mental
+            health.
+          </p>
+          <a
+            class="inline-flex items-center gap-2 text-primary font-label-md text-label-md font-bold group-hover:gap-3 transition-all"
+            href="#"
+          >
+            View Contacts
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="bg-surface-container-low p-8 rounded-lg border border-surface-variant hover:border-primary-container transition-all hover:translate-y-[-4px] group"
+        >
+          <div
+            class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+          >
+            <span class="material-symbols-outlined text-on-secondary-container"
+              >self_improvement</span
+            >
+          </div>
+          <h4 class="font-headline-md text-headline-md text-on-surface mb-3">
+            Relaxation Techniques
+          </h4>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            A collection of short breathing exercises and meditations to ease
+            anxiety in the moment.
+          </p>
+          <a
+            class="inline-flex items-center gap-2 text-primary font-label-md text-label-md font-bold group-hover:gap-3 transition-all"
+            href="#"
+          >
+            Start Practicing
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="bg-surface-container-low p-8 rounded-lg border border-surface-variant hover:border-primary-container transition-all hover:translate-y-[-4px] group"
+        >
+          <div
+            class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+          >
+            <span class="material-symbols-outlined text-on-tertiary-fixed"
+              >menu_book</span
+            >
+          </div>
+          <h4 class="font-headline-md text-headline-md text-on-surface mb-3">
+            Health Articles
+          </h4>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Learn more about emotions and how to manage them through articles
+            written by experts.
+          </p>
+          <a
+            class="inline-flex items-center gap-2 text-primary font-label-md text-label-md font-bold group-hover:gap-3 transition-all"
+            href="#"
+          >
+            Read Articles
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Quote/Mood Section -->
+    <section
+      class="py-section-gap px-container-mobile md:px-container-desktop max-w-[768px] mx-auto"
+    >
+      <div
+        class="bg-primary/5 rounded-lg p-10 text-center border-l-4 border-primary"
+      >
+        <span
+          class="material-symbols-outlined text-primary-container text-4xl mb-4"
+          >format_quote</span
+        >
+        <p
+          class="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md text-on-primary-fixed-variant italic leading-relaxed"
+        >
+          "Your feelings are valid. It's okay to not be okay today. Tomorrow is
+          a new page."
+        </p>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer
+      class="w-full py-section-gap px-container-mobile md:px-container-desktop flex flex-col md:flex-row justify-between items-center gap-stack-gap bg-surface-container-lowest dark:bg-surface-container-low border-t border-surface-variant"
+    >
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-2">
+          <img
+            alt="GotchuAI Logo"
+            class="w-6 h-6 rounded-full opacity-70"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLvYz_M2Y2C5G04Q7xe0V4ohVeHQsWhMBWftfJWaPE6qjoKr10U39OgvIpFAxbI9JVbLcl9GkxCaPOBfoa15qGbFlfr3n-5uLFqn7mTh5hm1Hf0FtCyhnWNmN6JN26TVNL4zHszAnHsNM4DFizWD2in1Z5isRdqHEaSLCU0p1pYufunU40cKlzlvAjXSdSoA7POxBoDCJr_vaodbhEq76ZaG-QTPpROCRZQmQNMITppb8eFGqjEejvEXUd9a"
+          />
+          <span class="text-label-md font-headline-md text-on-surface-variant"
+            >GotchuAI</span
+          >
+        </div>
+        <p
+          class="font-label-sm text-label-sm text-on-tertiary-fixed-variant dark:text-outline"
+        >
+          © 2024 GotchuAI. You are not alone.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a
+          class="text-on-tertiary-fixed-variant dark:text-outline hover:text-primary transition-colors font-label-sm text-label-sm"
+          href="#"
+          >Crisis Resources</a
+        >
+        <a
+          class="text-on-tertiary-fixed-variant dark:text-outline hover:text-primary transition-colors font-label-sm text-label-sm"
+          href="#"
+          >Privacy Policy</a
+        >
+        <a
+          class="text-on-tertiary-fixed-variant dark:text-outline hover:text-primary transition-colors font-label-sm text-label-sm"
+          href="#"
+          >Terms of Care</a
+        >
+        <a
+          class="text-on-tertiary-fixed-variant dark:text-outline hover:text-primary transition-colors font-label-sm text-label-sm"
+          href="#"
+          >Contact</a
+        >
+      </div>
+    </footer>
+    <!-- Side Navigation (Mobile/Responsive Logic) -->
+    <div
+      class="fixed inset-0 bg-on-surface/20 z-[100] hidden backdrop-blur-sm opacity-0 transition-opacity duration-300"
+      id="side-nav"
+    >
+      <div
+        class="fixed left-0 top-0 h-screen w-72 rounded-r-lg bg-surface dark:bg-surface-dim p-6 flex flex-col gap-6 transform -translate-x-full transition-transform duration-300"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <img
+              alt="GotchuAI Assistant Logo"
+              class="w-8 h-8 rounded-full"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLvYz_M2Y2C5G04Q7xe0V4ohVeHQsWhMBWftfJWaPE6qjoKr10U39OgvIpFAxbI9JVbLcl9GkxCaPOBfoa15qGbFlfr3n-5uLFqn7mTh5hm1Hf0FtCyhnWNmN6JN26TVNL4zHszAnHsNM4DFizWD2in1Z5isRdqHEaSLCU0p1pYufunU40cKlzlvAjXSdSoA7POxBoDCJr_vaodbhEq76ZaG-QTPpROCRZQmQNMITppb8eFGqjEejvEXUd9a"
+            />
+            <div>
+              <h2 class="text-headline-md font-headline-md text-primary">
+                GotchuAI
+              </h2>
+              <p class="text-label-sm text-outline">Your safe space.</p>
+            </div>
+          </div>
+          <button
+            class="p-2 hover:bg-surface-variant rounded-full transition-colors"
+            onclick="toggleNav()"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-2">
+          <a
+            class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full font-label-md text-label-md"
+            href="#hero"
+          >
+            <span class="material-symbols-outlined">home</span> Home
+          </a>
+          <a
+            class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all font-label-md text-label-md"
+            href="#chat"
+          >
+            <span class="material-symbols-outlined">chat_bubble</span> Start
+            Chat
+          </a>
+          <a
+            class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all font-label-md text-label-md"
+            href="#resources"
+          >
+            <span class="material-symbols-outlined">local_library</span>
+            Resources
+          </a>
+          <a
+            class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined">info</span> About
+          </a>
+        </nav>
+        <div class="mt-auto">
+          <a
+            class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md active:scale-95 transition-transform"
+            href="#chat"
+          >
+            Talk Now <span class="material-symbols-outlined">send</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-40 md:hidden">
+      <a
+        class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+        href="#chat"
+      >
+        <span
+          class="material-symbols-outlined text-3xl"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >chat</span
+        >
+      </a>
+    </div>
+    <script>
+      function toggleNav() {
+        const nav = document.getElementById("side-nav");
+        const drawer = nav.querySelector("div");
+        if (nav.classList.contains("hidden")) {
+          nav.classList.remove("hidden");
+          setTimeout(() => {
+            nav.classList.add("opacity-100");
+            drawer.classList.remove("-translate-x-full");
+          }, 10);
+        } else {
+          nav.classList.remove("opacity-100");
+          drawer.classList.add("-translate-x-full");
+          setTimeout(() => {
+            nav.classList.add("hidden");
+          }, 300);
+        }
+      }
+
+      document.querySelector("header button").onclick = toggleNav;
+
+      // Micro-interaction for smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      const API_BASE = "http://127.0.0.1:5000";
+      const chatWindow = document.getElementById("chat-window");
+      const chatInput = document.getElementById("chat-input");
+      const sendBtn = document.getElementById("send-btn");
+      const statusDot = document.getElementById("status-dot");
+      const statusText = document.getElementById("status-text");
+
+      // Conversation history sent to the backend on every request
+      let history = [];
+
+      function scrollToBottom() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      function addMessage(text, sender) {
+        const wrapper = document.createElement("div");
+        const bubble = document.createElement("div");
+        const time = document.createElement("span");
+        time.className = "mt-1 text-label-sm font-label-sm text-outline";
+        time.textContent = "Just now";
+
+        if (sender === "user") {
+          wrapper.className = "flex flex-col items-end self-end max-w-[85%]";
+          bubble.className =
+            "bg-primary-container/10 border border-primary-container/30 text-on-surface px-6 py-4 rounded-3xl rounded-tr-none font-body-md text-body-md";
+          time.classList.add("mr-2");
+        } else {
+          wrapper.className = "flex flex-col items-start max-w-[85%]";
+          bubble.className =
+            "bg-secondary-container text-on-secondary-container px-6 py-4 rounded-3xl rounded-tl-none font-body-md text-body-md";
+          time.classList.add("ml-2");
+        }
+
+        bubble.textContent = text;
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(time);
+        chatWindow.appendChild(wrapper);
+        scrollToBottom();
+      }
+
+      function showTyping() {
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col items-start max-w-[85%]";
+        wrapper.id = "typing-indicator";
+        wrapper.innerHTML = `
+                <div class="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-3xl rounded-tl-none flex gap-1 items-center">
+                    <span class="w-1.5 h-1.5 bg-on-secondary-container/40 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-on-secondary-container/40 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                    <span class="w-1.5 h-1.5 bg-on-secondary-container/40 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                </div>`;
+        chatWindow.appendChild(wrapper);
+        scrollToBottom();
+      }
+
+      function hideTyping() {
+        const el = document.getElementById("typing-indicator");
+        if (el) el.remove();
+      }
+
+      function setOffline() {
+        statusDot.classList.remove("bg-primary");
+        statusDot.classList.add("bg-error");
+        statusText.textContent = "Backend unavailable";
+      }
+
+      function setOnline() {
+        statusDot.classList.remove("bg-error");
+        statusDot.classList.add("bg-primary");
+        statusText.textContent = "Always here";
+      }
+
+      async function sendMessage(text) {
+        if (!text.trim()) return;
+
+        addMessage(text, "user");
+        history.push({ role: "user", content: text });
+        chatInput.value = "";
+        showTyping();
+
+        try {
+          const res = await fetch(`${API_BASE}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ history }),
+          });
+
+          const data = await res.json();
+          hideTyping();
+
+          if (!res.ok) {
+            addMessage(
+              "Sorry, something went wrong on the server side. Please try again.",
+              "assistant",
+            );
+            console.error(data.error || data);
+            return;
+          }
+
+          const reply = data.reply || "(no response)";
+          addMessage(reply, "assistant");
+          history.push({ role: "assistant", content: reply });
+          setOnline();
+        } catch (err) {
+          hideTyping();
+          setOffline();
+          addMessage(
+            "I can't reach the server right now. Please make sure server.py is running (python server.py) and try again.",
+            "assistant",
+          );
+          console.error(err);
+        }
+      }
+
+      sendBtn.addEventListener("click", () => sendMessage(chatInput.value));
+      chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendMessage(chatInput.value);
+      });
+      document.querySelectorAll(".quick-prompt").forEach((btn) => {
+        btn.addEventListener("click", () => sendMessage(btn.textContent));
+      });
+
+      // Quick health check on load
+      fetch(`${API_BASE}/api/health`)
+        .then((r) => {
+          if (r.ok) setOnline();
+        })
+        .catch(setOffline);
+    </script>
+  </body>
+</html>
