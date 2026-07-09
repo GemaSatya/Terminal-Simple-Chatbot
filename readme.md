@@ -13,17 +13,6 @@ Latent reasoning is used (the model's thinking process is hidden), keeping answe
 - A system prompt that directs the model to answer in a warm, natural, plain-text style — no markdown, no filler.
 - Basic error handling if the API request fails.
 
-## Project structure
-
-```
-.
-├── main.py           # Flask backend (chat logic + API endpoints)
-├── index.html          # browser chat UI, talks to main.py
-├── .env.example        # template for your own .env
-├── .gitignore
-└── README.md
-```
-
 ## Requirements
 
 - Python 3.8+
@@ -41,13 +30,7 @@ pip install requests python-dotenv flask flask-cors
 
 ## Configuration
 
-1. Copy `.env.example` to `.env`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Open `.env` and fill in your OpenRouter API key:
+1. Open `.env` and fill in your OpenRouter API key:
 
    ```env
    OPENROUTER_API_KEY=your_openrouter_api_key
@@ -91,21 +74,3 @@ On every request, the program sends the following parameter to the API:
 - `effort: "low"` — limits how much reasoning budget the model uses, saving tokens and reducing response time.
 
 Combined with a system prompt that asks for a plain, conversational style, this makes the chatbot display only a short, warm, to-the-point final answer.
-
-## Troubleshooting
-
-| Issue                                        | Possible Cause                                                 | Solution                                                                                   |
-| -------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| API key not found warning                    | `.env` file missing / wrong location / wrong variable name     | Make sure `.env` is in the same folder as `main.py` and contains `OPENROUTER_API_KEY=...`  |
-| `[Error] Status code: 401`                   | Invalid or incorrect API key                                   | Double-check your API key at [openrouter.ai/keys](https://openrouter.ai/keys)              |
-| `[Error] Status code: 404` / model not found | Wrong model name in `.env` or the model is no longer available | Check the list of available models at [openrouter.ai/models](https://openrouter.ai/models) |
-| Empty response / `content: None`             | The model doesn't support the `reasoning` parameter            | Try removing or adjusting the `reasoning` section in `kirim_pesan()`                       |
-| "Backend unavailable" in the web UI          | `main.py` isn't running, or CORS is blocked                    | Start `main.py` first, then open/refresh `index.html`                                      |
-
-## Privacy & GitHub
-
-Before pushing this project to GitHub:
-
-- `.env` is already excluded via `.gitignore` — double-check with `git status` that it never appears in a commit.
-- Only `.env.example` (placeholder values) should be committed.
-- If an API key was ever committed by mistake, treat it as compromised: regenerate it at [openrouter.ai/keys](https://openrouter.ai/keys) and clean the git history before pushing again.
